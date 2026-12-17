@@ -3,7 +3,7 @@
 # -- Project information -----------------------------------------------------
 
 project = "cloud-vinyl"
-copyright = "2026, BlueDynamics Alliance"  # noqa: A001
+copyright = "2026, Klein & Partner KG"  # noqa: A001
 author = "BlueDynamics Alliance"
 release = "0.1.0"
 
@@ -37,63 +37,21 @@ redirects = {
 
 # mermaid options
 mermaid_output_format = "raw"
+mermaid_use_local = "mermaid/mermaid.esm.min.mjs"
 
 # -- Options for HTML output -------------------------------------------------
 
 html_theme = "shibuya"
+html_baseurl = "https://cloud-vinyl.cloudbrine.org/"
 
 html_theme_options = {
-    "logo_target": "/cloud-vinyl/",
+    "logo_target": "/",
+    "show_ai_links": False,
     "accent_color": "teal",
     "color_mode": "dark",
     "dark_code": True,
     "nav_links": [
-        {
-            "title": "Ecosystem",
-            "url": "https://bluedynamics.github.io/zodb-pgjsonb/ecosystem.html",
-            "children": [
-                {
-                    "title": "Dashboard",
-                    "url": "https://bluedynamics.github.io/zodb-pgjsonb/ecosystem.html",
-                    "summary": "Overview of all packages",
-                },
-                {
-                    "title": "zodb-pgjsonb",
-                    "url": "https://bluedynamics.github.io/zodb-pgjsonb/",
-                    "summary": "PostgreSQL JSONB storage",
-                },
-                {
-                    "title": "zodb-json-codec",
-                    "url": "https://bluedynamics.github.io/zodb-json-codec/",
-                    "summary": "Rust pickle↔JSON transcoder",
-                },
-                {
-                    "title": "plone-pgcatalog",
-                    "url": "https://bluedynamics.github.io/plone-pgcatalog/",
-                    "summary": "PostgreSQL-backed catalog",
-                },
-                {
-                    "title": "plone-pgthumbor",
-                    "url": "https://bluedynamics.github.io/plone-pgthumbor/",
-                    "summary": "Thumbor image scaling",
-                },
-                {
-                    "title": "cdk8s-plone",
-                    "url": "https://bluedynamics.github.io/cdk8s-plone/",
-                    "summary": "Deploy Plone to Kubernetes",
-                },
-                {
-                    "title": "cloud-vinyl",
-                    "url": "https://bluedynamics.github.io/cloud-vinyl/",
-                    "summary": "Vinyl Cache operator for Kubernetes",
-                },
-                {
-                    "title": "plone.observability",
-                    "url": "https://plone.github.io/plone.observability/",
-                    "summary": "Health probes, metrics, and tracing",
-                },
-            ],
-        },
+        {"title": "Cloudbrine", "url": "https://cloudbrine.org/"},
         {
             "title": "GitHub",
             "url": "https://github.com/bluedynamics/cloud-vinyl",

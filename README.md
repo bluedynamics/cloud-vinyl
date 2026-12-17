@@ -16,7 +16,7 @@ Kubernetes operator for managing [Vinyl Cache](https://vinyl-cache.org/) cluster
 
 ## Documentation
 
-Rendered documentation: **https://bluedynamics.github.io/cloud-vinyl/**
+Rendered documentation: **https://cloud-vinyl.cloudbrine.org/**
 
 ## Installation
 

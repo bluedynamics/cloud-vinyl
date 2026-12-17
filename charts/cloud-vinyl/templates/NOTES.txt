@@ -33,7 +33,7 @@ ServiceMonitor for Prometheus scraping has been deployed.
 WARNING: argocd.resourceCustomizations.enabled is deprecated and has no effect.
 Argo CD reads custom health checks only from its argocd-cm ConfigMap. Add the
 VinylCache health check there, see
-https://bluedynamics.github.io/cloud-vinyl/how-to/argocd-health.html
+https://cloud-vinyl.cloudbrine.org/how-to/argocd-health.html
 {{- end }}
 
 {{- if or .Values.image.tracer.repository .Values.image.tracer.tag }}
