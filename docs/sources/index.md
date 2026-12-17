@@ -1,5 +1,7 @@
 # cloud-vinyl
 
+Part of [Cloudbrine Deployment](https://cloudbrine.org/deployment/).
+
 A Kubernetes Operator for managing [Vinyl Cache](https://vinyl-cache.org/) clusters as first-class Kubernetes resources.
 Vinyl Cache is the FOSS HTTP cache formerly known as Varnish Cache.
 
