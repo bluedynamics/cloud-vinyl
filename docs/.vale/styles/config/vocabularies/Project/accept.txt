@@ -1,5 +1,6 @@
 # Projects and products
 cloud-vinyl
+Cloudbrine
 Varnish
 Vinyl
 Vinyl Cache
