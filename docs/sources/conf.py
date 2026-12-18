@@ -6,6 +6,7 @@ project = "cloud-vinyl"
 copyright = "2026, Klein & Partner KG"  # noqa: A001
 author = "BlueDynamics Alliance"
 release = "0.1.0"
+html_title = "cloud-vinyl"
 
 # -- General configuration ---------------------------------------------------
 
