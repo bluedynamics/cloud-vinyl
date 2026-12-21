@@ -5,6 +5,7 @@ import (
 	"slices"
 	"strconv"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -16,6 +17,7 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 
 	vinylv1 "github.com/bluedynamics/cloud-vinyl/api/v1"
+	vinylagent "github.com/bluedynamics/cloud-vinyl/internal/agent"
 	"github.com/bluedynamics/cloud-vinyl/internal/catalog"
 )
 
@@ -665,6 +667,19 @@ func TestReconcileStatefulSet_AgentStartupProbe(t *testing.T) {
 		return
 	}
 	require.Fail(t, "vinyl-agent container missing")
+}
+
+// /health waits up to agent.HealthTimeout for varnishd's admin CLI, which
+// answers one command at a time and so stalls while a pushed VCL compiles.
+// With the 1s Kubernetes default the probe gave up first: the pushes of a
+// large VCL during a rollout of the backends failed the readiness of every
+// cache pod at once.
+func TestReconcileStatefulSet_AgentReadinessProbeWaitsForTheHealthHandler(t *testing.T) {
+	ss := getStatefulSet(t, exporterBaseVC())
+	c := containerByName(t, ss, agentContainerName)
+	require.NotNil(t, c.ReadinessProbe)
+	assert.Equal(t, int32(vinylagent.HealthTimeout/time.Second), c.ReadinessProbe.TimeoutSeconds,
+		"the probe waits as long as the handler does")
 }
 
 func containerByName(t *testing.T, ss *appsv1.StatefulSet, name string) *corev1.Container {

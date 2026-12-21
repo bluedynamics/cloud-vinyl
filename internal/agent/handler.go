@@ -195,12 +195,17 @@ func (h *Handler) PurgeXkey(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, xkeyPurgeResponse{Status: "ok", Purged: purged})
 }
 
+// HealthTimeout is how long Health waits for varnishd's admin CLI. The CLI
+// answers one command at a time, so it stalls while varnishd compiles a pushed
+// VCL. The readiness probe of the agent container waits as long.
+const HealthTimeout = 5 * time.Second
+
 // Health handles GET /health (no auth required).
 // Returns 503 until the operator pushes real VCL (active VCL name != "boot").
 // This drives the Kubernetes readiness probe — pods are not Ready until
 // the operator successfully pushes VCL.
 func (h *Handler) Health(w http.ResponseWriter, r *http.Request) {
-	ctx, cancel := context.WithTimeout(r.Context(), 5*time.Second)
+	ctx, cancel := context.WithTimeout(r.Context(), HealthTimeout)
 	defer cancel()
 	name, err := h.admin.ActiveVCL(ctx)
 	if err != nil {

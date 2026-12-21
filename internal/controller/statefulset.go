@@ -23,6 +23,7 @@ import (
 	"os"
 	"sort"
 	"strconv"
+	"time"
 
 	appsv1 "k8s.io/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
@@ -33,6 +34,7 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/controller/controllerutil"
 
 	vinylv1 "github.com/bluedynamics/cloud-vinyl/api/v1"
+	"github.com/bluedynamics/cloud-vinyl/internal/agent"
 	"github.com/bluedynamics/cloud-vinyl/internal/catalog"
 )
 
@@ -249,6 +251,10 @@ func (r *VinylCacheReconciler) reconcileStatefulSet(ctx context.Context, vc *vin
 				PeriodSeconds:    1,
 				FailureThreshold: 60,
 			},
+			// /health waits up to agent.HealthTimeout for varnishd's admin
+			// CLI, which stalls while a pushed VCL compiles. The probe waits
+			// as long: with the 1s default, a push of a large VCL could fail
+			// the readiness of every cache pod at once.
 			ReadinessProbe: &corev1.Probe{
 				ProbeHandler: corev1.ProbeHandler{
 					HTTPGet: &corev1.HTTPGetAction{
@@ -258,6 +264,7 @@ func (r *VinylCacheReconciler) reconcileStatefulSet(ctx context.Context, vc *vin
 				},
 				InitialDelaySeconds: 5,
 				PeriodSeconds:       5,
+				TimeoutSeconds:      int32(agent.HealthTimeout / time.Second),
 				FailureThreshold:    6,
 			},
 			SecurityContext: &corev1.SecurityContext{
